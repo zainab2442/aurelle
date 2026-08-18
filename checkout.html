@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout — Aurelle House</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/",
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "lenis": "https://esm.sh/lenis@1.1.13"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="loader"><div class="loader-mark">Aurelle <span style="color:var(--gold);">House</span></div><div class="loader-bar"></div></div>
+
+<nav class="site-nav scrolled">
+  <a href="index.php" class="logo">Aurelle <span>House</span></a>
+  <ul class="nav-links"><li><a href="shop.php">Collections</a></li></ul>
+  <div class="nav-icons"><a class="nav-icon-btn" href="cart.html">🛍<span class="cart-count" style="display:none;">0</span></a></div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap"><span class="eyebrow">Final Step</span><h1 style="margin-top:16px;">Checkout</h1></div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap checkout-grid">
+    <div id="checkout-form-wrap">
+      <form id="checkout-form" class="glass" style="padding:36px;">
+        <h3 style="margin-bottom:24px;">Shipping Details</h3>
+        <div class="form-field"><label>Full Name</label><input id="f-name" required></div>
+        <div class="form-field"><label>Email</label><input id="f-email" type="email" required></div>
+        <div class="form-field"><label>Phone</label><input id="f-phone" required></div>
+        <div class="form-field"><label>Shipping Address</label><textarea id="f-address" rows="3" required></textarea></div>
+
+        <h3 style="margin:30px 0 18px;">Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-option selected"><input type="radio" name="payment_method" value="cod" checked> Cash on Delivery</label>
+          <label class="payment-option"><input type="radio" name="payment_method" value="bank_transfer"> Bank Transfer</label>
+          <label class="payment-option"><input type="radio" name="payment_method" value="whatsapp"> Confirm via WhatsApp</label>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:30px;">Place Order</button>
+      </form>
+    </div>
+
+    <div class="glass" style="padding:32px;height:fit-content;">
+      <h3 style="margin-bottom:20px;">Order Summary</h3>
+      <div id="checkout-summary"><p style="color:var(--ink-dim);">Loading your bag…</p></div>
+      <div style="display:flex;gap:8px;margin-top:20px;">
+        <input id="coupon-code" placeholder="Coupon code" style="flex:1;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:var(--diamond);">
+        <button id="apply-coupon" type="button" class="btn btn-ghost btn-sm">Apply</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><div class="footer-bottom"><span>© 2026 Aurelle House.</span></div></div></footer>
+
+<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="assets/js/checkout.js"></script>
+<script>
+  document.querySelectorAll('.payment-option input').forEach((input) => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll('.payment-option').forEach((el) => el.classList.remove('selected'));
+      input.closest('.payment-option').classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>

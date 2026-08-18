@@ -1,0 +1,7 @@
+# Block direct access to internal PHP includes and config.
+# (The public entry points are index.html/shop.html/etc. and the files in /api and /admin.)
+<FilesMatch "\.(sql|md)$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes

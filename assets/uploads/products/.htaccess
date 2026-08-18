@@ -1,0 +1,5 @@
+# Prevent any script execution in the uploads folder — only images should ever live here.
+php_flag engine off
+<FilesMatch "\.(php|phtml|php3|php4|php5|phar)$">
+  Require all denied
+</FilesMatch>
